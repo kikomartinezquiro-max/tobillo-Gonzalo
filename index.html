@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Recuperación de Tobillo · Gonzalo</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --terracota:#c1704a; --salvia:#7a9e7e; --dorado:#c9a96e; --piedra:#2c3e50;
+    --crema:#faf6ef; --crema2:#f3ebdd; --marron:#3a2e26; --gris:#6b6258;
+    --night:#0d1117; --night2:#1a1f2e;
+    --verde:#5a8f5a; --ambar:#d6a13a; --rojo:#c0492f;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--marron);background:var(--crema);line-height:1.7;font-size:17px;}
+  h1,h2,h3,h4,.serif,blockquote{font-family:Georgia,"Times New Roman",serif;}
+  section{padding:64px 22px;}
+  .wrap{max-width:860px;margin:0 auto;}
+  h2{font-size:30px;color:var(--piedra);margin-bottom:8px;line-height:1.25;}
+  h2 .eyebrow{display:block;font-family:system-ui;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--terracota);font-weight:600;margin-bottom:10px;}
+  h3{font-size:22px;color:var(--terracota);margin:30px 0 12px;}
+  p{margin-bottom:14px;}
+  .sec-light{background:var(--crema);}
+  .sec-warm{background:var(--crema2);}
+  .sec-night{background:var(--night2);color:#e7e3da;}
+  .sec-night h2{color:#fff;} .sec-night h3{color:var(--dorado);}
+
+  /* NAV */
+  .nav-sticky{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.96);backdrop-filter:blur(6px);display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-bottom:2px solid var(--dorado);}
+  .nav-sticky button{flex:0 0 auto;background:none;border:none;color:#cfc8bd;font-size:13px;font-weight:600;padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;font-family:system-ui;}
+  .nav-sticky button:hover{background:rgba(201,169,110,.22);color:#fff;}
+
+  /* PORTADA */
+  .portada{background:radial-gradient(circle at 30% 20%,#1c2530,#0d1117 70%);color:#f3ede2;text-align:center;padding:90px 22px;}
+  .portada .kicker{font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--dorado);margin-bottom:22px;}
+  .portada h1{font-size:46px;line-height:1.1;margin-bottom:14px;color:#fff;}
+  .portada h1 span{color:var(--terracota);}
+  .portada .sub{font-size:19px;color:#c7c0b4;max-width:560px;margin:0 auto 30px;font-style:italic;}
+  .codigo{display:inline-block;border:1px solid var(--dorado);border-radius:30px;padding:9px 22px;font-size:14px;letter-spacing:2px;color:var(--dorado);}
+  .portada .firma{margin-top:34px;font-size:14px;color:#8c8579;}
+
+  /* TARJETAS */
+  .card{background:#fff;border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:0 4px 18px rgba(60,46,38,.07);border-left:5px solid var(--dorado);}
+  .grid{display:grid;gap:16px;}
+  .grid-2{grid-template-columns:1fr 1fr;}
+  .grid-3{grid-template-columns:1fr 1fr 1fr;}
+  .mapa-card{background:#fff;border-radius:13px;padding:18px;box-shadow:0 3px 12px rgba(60,46,38,.07);border-top:4px solid var(--terracota);}
+  .mapa-card .n{font-family:Georgia,serif;font-size:13px;color:var(--terracota);font-weight:bold;letter-spacing:1px;}
+  .mapa-card h4{font-size:17px;color:var(--piedra);margin:4px 0 6px;}
+  .mapa-card p{font-size:14px;color:var(--gris);margin:0;}
+
+  /* AVISO */
+  .aviso{background:#fff;border:1px solid #e3dccd;border-left:5px solid var(--gris);border-radius:11px;padding:18px 20px;font-size:15px;color:var(--gris);}
+  .aviso strong{color:var(--marron);}
+  .eco{background:#fff8ec;border:1px solid #ecd9a8;border-left:5px solid var(--ambar);border-radius:11px;padding:18px 20px;margin:16px 0;}
+  .eco strong{color:#9a6e10;}
+
+  /* CHIPS */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:#fff;border:1px solid #e3dccd;border-radius:30px;padding:6px 14px;font-size:13px;color:var(--piedra);font-weight:600;}
+
+  /* SEMAFORO */
+  .sem{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:30px;font-family:system-ui;}
+  .sem-v{background:#e6f0e3;color:#3f6b3f;}
+  .sem-a{background:#fbf1d8;color:#8a6410;}
+  .sem-r{background:#f7e0da;color:#9a3322;}
+  .semleyenda{border-radius:14px;padding:20px 22px;margin:14px 0;color:#fff;}
+  .leg-v{background:linear-gradient(135deg,#5a8f5a,#487347);}
+  .leg-a{background:linear-gradient(135deg,#d6a13a,#b9852a);}
+  .leg-r{background:linear-gradient(135deg,#c0492f,#9c3320);}
+  .semleyenda h4{color:#fff;font-size:19px;margin-bottom:6px;}
+  .regla24{background:var(--piedra);color:#fff;border-radius:14px;padding:22px 24px;margin:22px 0;}
+  .regla24 h3{color:var(--dorado);margin-top:0;}
+
+  /* EJERCICIOS */
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:6px;color:#fff;font-family:system-ui;}
+  .b-mov{background:var(--dorado);} .b-fue{background:var(--terracota);} .b-equ{background:var(--salvia);} .b-din{background:var(--piedra);}
+  .ej{background:#fff;border-radius:13px;padding:20px 22px;margin:15px 0;box-shadow:0 3px 14px rgba(60,46,38,.07);border-left:6px solid var(--dorado);}
+  .ej.fue{border-left-color:var(--terracota);} .ej.equ{border-left-color:var(--salvia);} .ej.din{border-left-color:var(--piedra);}
+  .ej .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .ej h4{font-size:19px;color:var(--piedra);margin:6px 0 4px;}
+  .ej .dosis{display:inline-block;background:var(--crema2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--marron);margin:8px 0;}
+  .ej .lab{font-weight:700;color:var(--terracota);font-size:14px;}
+  .ej ul{margin:6px 0 8px 20px;} .ej li{margin-bottom:4px;font-size:15.5px;}
+  .ej .prog{background:#f4f8f3;border-left:3px solid var(--salvia);padding:9px 13px;border-radius:7px;font-size:14.5px;margin-top:8px;}
+  .ej .cuidado{background:#fbf1d8;border-left:3px solid var(--ambar);padding:9px 13px;border-radius:7px;font-size:14.5px;margin-top:8px;}
+
+  .term{border-bottom:1px dotted var(--terracota);cursor:help;font-weight:600;}
+  .tip{background:#fff;border:1px solid #e3dccd;border-left:4px solid var(--salvia);border-radius:9px;padding:12px 16px;font-size:14.5px;color:var(--gris);margin:12px 0;}
+
+  /* TABLAS CALENDARIO */
+  .fase{margin:26px 0;}
+  .fase h3{display:flex;align-items:center;gap:10px;}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 3px 12px rgba(60,46,38,.06);font-size:14.5px;}
+  th{background:var(--piedra);color:#fff;padding:11px 12px;text-align:left;font-family:system-ui;font-size:13px;}
+  td{padding:11px 12px;border-top:1px solid #efe7d8;vertical-align:top;}
+  tr.mov td:first-child{border-left:5px solid var(--dorado);}
+  tr.fue td:first-child{border-left:5px solid var(--terracota);}
+  tr.equ td:first-child{border-left:5px solid var(--salvia);}
+  tr.din td:first-child{border-left:5px solid var(--piedra);}
+  tr.des td:first-child{border-left:5px solid #cfc7b8;}
+  .express{background:linear-gradient(135deg,#2c3e50,#1a2733);color:#fff;border-radius:14px;padding:22px 24px;margin-top:18px;}
+  .express h3{color:var(--dorado);margin-top:0;}
+
+  /* RECUPERACION (progreso) */
+  #progreso{background:radial-gradient(circle at 70% 10%,#212c3a,#12161d 70%);color:#e7e3da;}
+  #progreso .intro{color:#aab2bc;font-size:15px;}
+  .camino-box{background:#1c2531;border-radius:16px;padding:22px;margin:18px 0;}
+  .bighead{font-family:Georgia,serif;font-size:22px;color:var(--dorado);margin-bottom:14px;}
+  .barra-camino{background:#2a323d;border-radius:30px;height:14px;overflow:hidden;margin-bottom:18px;}
+  .barra-fill{height:100%;background:linear-gradient(90deg,var(--salvia),var(--dorado));width:0;transition:width .6s;}
+  .camino{display:flex;justify-content:space-between;gap:6px;}
+  .paso{flex:1;text-align:center;}
+  .paso .circ{width:42px;height:42px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:18px;background:#2a323d;color:#7a828c;border:2px solid #3a434f;}
+  .paso.done .circ{background:var(--dorado);color:#1c2531;border-color:var(--dorado);}
+  .paso.actual .circ{border-color:var(--salvia);color:#fff;box-shadow:0 0 0 3px rgba(122,158,126,.3);}
+  .paso .pl{font-size:10.5px;color:#8c94a0;line-height:1.3;}
+  .paso.done .pl{color:#cdb07a;}
+  .etapa-card{background:#1c2531;border-radius:13px;padding:16px 18px;margin:11px 0;border-left:5px solid var(--salvia);display:flex;gap:13px;align-items:flex-start;}
+  .etapa-card.t2{border-left-color:var(--terracota);} .etapa-card.t3{border-left-color:var(--dorado);}
+  .etapa-card .chk{margin-top:3px;width:22px;height:22px;flex:0 0 auto;accent-color:var(--dorado);cursor:pointer;}
+  .etapa-card .et-num{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8c94a0;}
+  .etapa-card .et-nom{font-family:Georgia,serif;font-size:18px;color:#fff;margin:2px 0 5px;}
+  .etapa-card .et-obj{font-size:14.5px;color:#c7c0b4;}
+  .etapa-card.done{opacity:.6;} .etapa-card.done .et-nom{text-decoration:line-through;}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0;}
+  .stat{background:#1c2531;border-radius:12px;padding:16px;text-align:center;}
+  .stat .num{font-family:Georgia,serif;font-size:32px;color:var(--dorado);}
+  .stat .lbl{font-size:12px;color:#9aa3ad;text-transform:uppercase;letter-spacing:1px;}
+  .reg-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+  .reg-btns button{border:none;color:#fff;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-family:system-ui;font-size:14px;}
+  .racha-msg{color:#cdb07a;font-size:14px;font-weight:600;margin:2px 0 6px;min-height:20px;}
+  .meta-box{background:#22303f;border:1px solid #33414f;border-left:4px solid var(--salvia);border-radius:12px;padding:15px 17px;font-size:14.5px;color:#cdd4dc;margin:14px 0;line-height:1.6;}
+  .meta-box strong{color:#fff;}
+  .insig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+  .insignia{background:#1c2531;border-radius:13px;padding:14px 16px;display:flex;gap:13px;align-items:center;opacity:.45;transition:.3s;border:1px solid #2a323d;}
+  .insignia.on{opacity:1;border-color:var(--dorado);box-shadow:0 0 0 1px var(--dorado);}
+  .insignia .ico{font-size:30px;flex:0 0 auto;}
+  .insignia .nom{font-weight:700;color:#fff;font-size:15px;}
+  .insignia .cond{font-size:12.5px;color:#9aa3ad;margin-top:2px;}
+  .insignia .estado{font-size:12.5px;font-weight:700;color:#8c94a0;margin-top:3px;}
+  .insignia.on .estado{color:var(--dorado);}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(160%);background:var(--dorado);color:#1c2531;padding:14px 22px;border-radius:30px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.3);z-index:120;transition:transform .4s;font-family:system-ui;font-size:14.5px;max-width:90%;text-align:center;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .diario .chkbloque{display:inline-flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;margin:0 3px;}
+  .diario .chkbloque input{width:18px;height:18px;margin-bottom:2px;}
+  .diario select{border:1px solid #e3dccd;border-radius:7px;padding:7px;font-family:system-ui;font-size:14px;}
+
+  /* HABITOS */
+  .habito{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 3px 12px rgba(60,46,38,.06);border-top:4px solid var(--salvia);}
+  .habito .ico{font-size:24px;} .habito h4{font-size:16px;color:var(--piedra);margin:6px 0 4px;}
+  .habito p{font-size:14px;color:var(--gris);margin:0;}
+
+  /* SUPLEMENTOS */
+  .ficha{background:#fff;border-radius:12px;padding:18px 20px;margin:14px 0;box-shadow:0 3px 12px rgba(60,46,38,.06);border-left:5px solid var(--terracota);}
+  .ficha h4{color:var(--terracota);font-size:18px;margin-bottom:6px;}
+  .ficha .que{font-size:14.5px;margin:6px 0;}
+  .descarto{background:#2c3e50;color:#fff;border-radius:14px;padding:22px 24px;margin:20px 0;}
+  .descarto h3{color:#ff9b7a;margin-top:0;}
+  .descarto ul{margin:8px 0 0 20px;} .descarto li{margin-bottom:8px;}
+
+  /* DIARIO */
+  .sem-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .sem-btn{background:#fff;border:1px solid #e3dccd;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--piedra);font-family:system-ui;}
+  .sem-btn.activa{background:var(--terracota);color:#fff;border-color:var(--terracota);}
+  .diario input,.diario textarea{width:100%;border:1px solid #e3dccd;border-radius:7px;padding:8px;font-family:system-ui;font-size:14px;resize:vertical;}
+  .diario td{padding:8px;} .diario th{font-size:12px;}
+  .guardado{font-size:13px;color:var(--salvia);font-weight:700;opacity:0;transition:.3s;}
+  .guardado.show{opacity:1;}
+  .mini-btn{background:var(--piedra);color:#fff;border:none;border-radius:9px;padding:9px 15px;cursor:pointer;font-weight:600;font-family:system-ui;margin-top:10px;}
+
+  /* DESPEDIDA */
+  .frase-oro{font-family:Georgia,serif;font-size:26px;color:var(--dorado);text-align:center;line-height:1.4;margin:26px 0;font-style:italic;}
+  .firma-final{font-family:Georgia,serif;font-size:20px;color:#fff;margin-top:20px;}
+  .firma-final small{display:block;font-family:system-ui;font-size:13px;color:#9aa3ad;margin-top:4px;}
+
+  /* BOTON IMPRIMIR */
+  .btn-imprimir{position:fixed;bottom:20px;right:20px;z-index:60;background:var(--terracota);color:#fff;border:none;border-radius:30px;padding:14px 20px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);font-family:system-ui;font-size:14px;}
+
+  /* MODAL */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:20px;}
+  .modal-bg.show{display:flex;}
+  .modal{background:#fff;border-radius:14px;padding:26px;max-width:380px;text-align:center;}
+  .modal h4{color:var(--piedra);font-size:20px;margin-bottom:10px;}
+  .modal .mbtns{display:flex;gap:10px;justify-content:center;margin-top:18px;}
+  .modal button{border:none;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:system-ui;}
+  .modal .si{background:var(--rojo);color:#fff;} .modal .no{background:#e3dccd;color:var(--marron);}
+
+  @media (max-width:600px){
+    section{padding:46px 16px;} h2{font-size:25px;} .portada h1{font-size:34px;}
+    .grid-2,.grid-3,.stats{grid-template-columns:1fr;} .frase-oro{font-size:21px;}
+    body{font-size:16px;}
+  }
+  @media print{
+    .nav-sticky,.btn-imprimir,.reg-btns,.sem-btns,.mini-btn,.modal-bg{display:none!important;}
+    section{padding:24px 0;page-break-inside:avoid;} body{background:#fff;font-size:13px;}
+    .sec-night,#progreso{background:#fff!important;color:#000!important;}
+    .sec-night h2,.sec-night h3,.frase-oro,.firma-final{color:#000!important;}
+    .card,.ej,.ficha,.mapa-card,.habito{box-shadow:none;border:1px solid #ddd;}
+    body.solo-diario>section:not(#diario){display:none!important;}
+    body.solo-diario .nav-sticky{display:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-sticky" aria-label="Navegación del programa">
+  <button onclick="irA('portada')">Inicio</button>
+  <button onclick="irA('bienvenida')">Tu carta</button>
+  <button onclick="irA('perfil')">Tu caso</button>
+  <button onclick="irA('semaforos')">Semáforos</button>
+  <button onclick="irA('movilidad')">Movilidad</button>
+  <button onclick="irA('fuerza')">Fuerza</button>
+  <button onclick="irA('equilibrio')">Equilibrio</button>
+  <button onclick="irA('dinamico')">Dinámico</button>
+  <button onclick="irA('calendario')">Calendario</button>
+  <button onclick="irA('progreso')">Progreso</button>
+  <button onclick="irA('diario')">Diario</button>
+  <button onclick="irA('consejos')">Consejos</button>
+  <button onclick="irA('suplementacion')">Suplementos</button>
+  <button onclick="irA('cremas')">Cremas</button>
+</nav>
+
+<!-- 01 PORTADA -->
+<section id="portada" class="portada">
+  <div class="kicker">Programa de Recuperación · Tobillo Derecho</div>
+  <h1>Volver a confiar<br><span>en tu pie</span></h1>
+  <p class="sub">Un camino guiado para que tu tobillo no solo deje de doler, sino que vuelva a sentirse firme, seguro y tuyo otra vez.</p>
+  <div class="codigo">GONZALO · TOB-DCH · CEC-2026</div>
+  <p class="firma">Diseñado personalmente por Kiko Martínez · Terapeuta Natural</p>
+</section>
+
+<!-- 02 BIENVENIDA -->
+<section id="bienvenida" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Para empezar</span>Gonzalo, esto va de recuperar la confianza</h2>
+    <p>Hoy te he tenido aquí y la noticia importante es buena: el ligamento que te torciste —el <span class="term" title="Ligamento peroneoastragalino anterior: el más típico que se lesiona en un esguince de inversión. Une el peroné con el astrágalo por la parte externa.">peroneoastragalino anterior</span>— ya casi no te molesta y apenas tienes inflamación. Eso significa que el tejido está cerrando bien. Pero tú mismo me dijiste algo que para mí vale más que cualquier prueba: <em>"lo siento inseguro"</em>. Esa frase es la que va a dirigir todo este programa.</p>
+
+    <p>Te dejo aquí las <strong>tres cosas que he leído entre líneas</strong> de tu tobillo, porque entender el porqué es la mitad del trabajo:</p>
+
+    <div class="card">
+      <p><strong>1 · El ligamento ya no es el problema; lo es el "sentido del equilibrio".</strong> No te duele el ligamento, pero el tobillo no se fía de sí mismo. Eso es <span class="term" title="Propiocepción: la capacidad del cuerpo de saber dónde está cada articulación sin mirarla. Es el GPS interno del tobillo.">propiocepción</span>: el GPS interno que avisa al músculo de que va a torcerse antes de que pase. Tras un esguince ese GPS se queda dormido. Por eso, aunque el ligamento esté bien, sientes que el pie podría fallarte. <strong>Eso es exactamente lo que vamos a reentrenar, paso a paso, hasta que vuelva a ser automático.</strong></p>
+    </div>
+
+    <div class="card" style="border-left-color:var(--terracota)">
+      <p><strong>2 · Tu peroneo, tu guardaespaldas, ha sufrido.</strong> Cuando te apreté el <span class="term" title="Tendón del peroneo: une los músculos peroneos (en la cara externa de la pierna) al pie. Es el principal freno activo que evita que el tobillo se tuerza hacia dentro.">tendón del peroneo</span> me dijiste que ahí sí notabas dolor. Es lógico: en el momento de la torcedura, el <span class="term" title="Reflejo miotático: respuesta automática del músculo a un estiramiento brusco. Debería frenar la torcedura en milésimas de segundo.">reflejo miotático</span> que debía frenar el movimiento no llegó a tiempo, y el peroneo —que es tu freno de emergencia contra las torceduras— se llevó parte del tirón. <strong>Por eso lo vamos a fortalecer con un foco especial en el trabajo lento de frenada (excéntrico), con prudencia hasta que la ecografía nos confirme su estado.</strong></p>
+    </div>
+
+    <div class="card" style="border-left-color:var(--salvia)">
+      <p><strong>3 · Tienes 16 años y una vida activa por delante.</strong> A tu edad un esguince bien curado no deja rastro; uno mal curado se convierte en "el tobillo que siempre se me va". Y como además parece haber algo de <span class="term" title="Edema óseo: acumulación de líquido dentro del hueso, signo de que recibió impacto. Suele resolverse con tiempo y carga progresiva bien dosificada.">edema óseo</span> en el maléolo, este es el momento de hacerlo bien y sin prisa. <strong>Vamos a llevarte de vuelta al deporte por criterios reales, no por calendario: cuando el tobillo esté listo, no cuando toque.</strong></p>
+    </div>
+
+    <p>Eso es todo lo que necesitas saber para empezar con cabeza. Léete el programa con calma, hazme caso con los semáforos y, sobre todo, ten paciencia con el equilibrio: es lento al principio y luego se dispara. Vamos a por ello.</p>
+  </div>
+</section>
+
+<!-- 03 MAPA -->
+<section id="mapa" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">De un vistazo</span>El mapa de tu recuperación</h2>
+    <div class="grid grid-3">
+      <div class="mapa-card"><div class="n">BLOQUE A</div><h4>Movilidad y descarga</h4><p>Devolverle al pie todo su rango de movimiento sin dolor.</p></div>
+      <div class="mapa-card" style="border-top-color:var(--terracota)"><div class="n">BLOQUE B</div><h4>Fuerza (peroneos)</h4><p>Reforzar tu freno de emergencia contra las torceduras.</p></div>
+      <div class="mapa-card" style="border-top-color:var(--salvia)"><div class="n">BLOQUE C</div><h4>Equilibrio</h4><p>El corazón del programa: despertar el GPS del tobillo.</p></div>
+      <div class="mapa-card" style="border-top-color:var(--piedra)"><div class="n">BLOQUE D</div><h4>Reintegración</h4><p>Saltos, giros y vuelta progresiva al deporte con seguridad.</p></div>
+      <div class="mapa-card"><div class="n">+</div><h4>Calendario en 3 fases</h4><p>6 semanas progresivas, de calmar a confiar.</p></div>
+      <div class="mapa-card" style="border-top-color:var(--salvia)"><div class="n">+</div><h4>Consejos, suplementos y diario</h4><p>Todo lo que ayuda al tejido a regenerarse y a ti a seguir tu evolución.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 AVISO MEDICO -->
+<section id="aviso-medico" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Antes de nada</span>Honestidad clínica</h2>
+    <div class="eco">
+      <p><strong>⏳ Estamos a la espera de la ecografía.</strong> Te he recomendado hacerte una ecografía de la zona del tendón peroneo y del maléolo externo para quedarnos tranquilos. Hasta que la tengamos, este programa trabaja siempre <strong>en rango sin dolor y con progresión prudente</strong>. Si la ecografía mostrara algo que merezca freno, lo ajustamos. No hay ninguna prisa que valga más que tu tobillo.</p>
+    </div>
+    <div class="aviso">
+      <p>Este programa de recuperación ha sido diseñado de forma personalizada para tu situación actual y <strong>complementa</strong> —no sustituye— la atención de tu médico, del Servicio de Urgencias que te valoró y de cualquier especialista que te indiquen. <strong>Kiko Martínez es terapeuta natural, no médico</strong>, y este documento no constituye un diagnóstico médico. Ante dolor agudo, hinchazón que aumenta, dolor por la noche, sensación de inestabilidad importante o cualquier duda, <strong>detente y consúltame o acude a tu médico</strong>. Trabaja siempre dentro de lo que el tobillo te permita sin dolor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PERFIL / TU CASO -->
+<section id="perfil" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Tu caso</span>De dónde partimos hoy</h2>
+    <div class="chips">
+      <span class="chip">16 años · deportista</span>
+      <span class="chip">Esguince tobillo dcho · inversión</span>
+      <span class="chip">LPAA: sin dolor · mínima inflamación</span>
+      <span class="chip">Tendón peroneo: doloroso a la palpación</span>
+      <span class="chip">Sensación de inseguridad</span>
+      <span class="chip">Posible edema óseo maléolo externo</span>
+      <span class="chip">Radiografía sin lesión ósea aguda</span>
+      <span class="chip">Ecografía pendiente</span>
+    </div>
+    <h3>Qué te he hecho hoy en consulta</h3>
+    <div class="card">
+      <ul style="margin-left:20px">
+        <li><strong>Descarga de la zona:</strong> he liberado la tensión de la musculatura peronea y del compartimento externo, que estaba a la defensiva.</li>
+        <li><strong>Movilidad a todo el pie:</strong> he devuelto juego articular al tobillo y a las articulaciones del pie, que tras un esguince tienden a bloquearse.</li>
+        <li><strong>Vendaje neuromuscular:</strong> te he puesto un <span class="term" title="Vendaje neuromuscular (kinesiotape): venda elástica que da información a la piel y ayuda a sostener el tobillo sin inmovilizarlo. Acompaña, no aprisiona.">vendaje neuromuscular</span> protegiendo el tobillo. Te acompaña sin inmovilizarte: deja que el pie se mueva pero le recuerda dónde está.</li>
+      </ul>
+    </div>
+    <h3>Tu objetivo de aquí a 6 semanas</h3>
+    <p>Que el tobillo recupere fuerza simétrica con el lado sano, que aguantes a la pata coja con los ojos cerrados sin tambalearte, que saltes y caigas sin miedo, y que la palabra "inseguro" desaparezca de tu vocabulario. Lo vamos a medir, no lo vamos a suponer.</p>
+  </div>
+</section>
+
+<!-- 06 SEMAFOROS -->
+<section id="semaforos" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">Tu brújula</span>Los semáforos del dolor</h2>
+    <p>Cada ejercicio lleva un color. Pero por encima de todo manda esta regla universal: <strong>el dolor es tu semáforo maestro</strong>. Aprende a leerlo y nunca te equivocarás.</p>
+
+    <div class="semleyenda leg-v">
+      <h4>🟢 VERDE · Adelante</h4>
+      <p>Dolor 0–2 sobre 10, sin hinchazón nueva. El ejercicio te resulta cómodo. <strong>Puedes hacerlo y, si va bien varios días, progresar al siguiente nivel.</strong></p>
+    </div>
+    <div class="semleyenda leg-a">
+      <h4>🟡 ÁMBAR · Con cabeza</h4>
+      <p>Dolor 3–4 sobre 10 o ligera hinchazón al final del día. <strong>Puedes seguir, pero no progreses todavía:</strong> mantén el nivel, baja un poco las repeticiones y ponte hielo después. Si en 2–3 días no mejora, retrocede un escalón.</p>
+    </div>
+    <div class="semleyenda leg-r">
+      <h4>🔴 ROJO · Para</h4>
+      <p>Dolor 5 o más, hinchazón que crece, dolor por la noche o cojeas al andar. <strong>Detente</strong>, eleva el pie, aplica frío y descansa 24–48 h. Si persiste, escríbeme o acude a tu médico.</p>
+    </div>
+
+    <div class="regla24">
+      <h3>⏱️ La regla de las 24 horas</h3>
+      <p>Es la regla de oro de toda recuperación: <strong>si al día siguiente de entrenar tu tobillo está más hinchado o más dolorido que antes, te pasaste.</strong> No es un fracaso, es información. Baja un nivel y repite. El tobillo perdona la lentitud; no perdona las prisas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BLOQUE A MOVILIDAD -->
+<section id="movilidad" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Bloque A</span>Movilidad y descarga</h2>
+    <p>Antes de fortalecer, el pie tiene que <strong>moverse bien y sin miedo</strong>. Empieza siempre cada sesión por aquí: son tu calentamiento y la base de todo lo demás.</p>
+
+    <div class="ej">
+      <div class="top"><span class="badge b-mov">Movilidad</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>1 · Bombeo de tobillo</h4>
+      <p><span class="lab">Objetivo:</span> activar la circulación, reducir hinchazón y empezar a mover sin carga.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>Sentado o tumbado, con la pierna estirada y relajada.</li>
+        <li>Lleva la punta del pie hacia ti (como si pisaras un freno) y luego hacia abajo (como si pisaras un acelerador).</li>
+        <li>Movimiento lento y completo, sin forzar el final.</li>
+      </ul>
+      <span class="dosis">3 series × 20 repeticiones · 2 veces al día</span>
+    </div>
+
+    <div class="ej">
+      <div class="top"><span class="badge b-mov">Movilidad</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>2 · El abecedario con el pie</h4>
+      <p><span class="lab">Objetivo:</span> recuperar el rango en todas las direcciones de forma divertida y controlada.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>Pie en el aire, sin que se mueva la rodilla ni la pierna: solo el tobillo.</li>
+        <li>"Dibuja" en el aire las letras de la A a la Z con la punta del pie, en mayúsculas y bien grandes.</li>
+      </ul>
+      <span class="dosis">1–2 abecedarios completos · 2 veces al día</span>
+      <div class="cuidado"><strong>En tu caso:</strong> ve con suavidad en las letras que te lleven el pie hacia dentro (la dirección en la que te torciste). Si pica, achica el tamaño de la letra.</div>
+    </div>
+
+    <div class="ej">
+      <div class="top"><span class="badge b-mov">Movilidad</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>3 · Rodilla a la pared (dorsiflexión)</h4>
+      <p><span class="lab">Objetivo:</span> recuperar la flexión del tobillo hacia arriba, que es lo primero que se pierde tras un esguince y lo más importante para caminar, agacharte y aterrizar bien.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>De pie frente a una pared, pon el pie lesionado a un palmo de ella.</li>
+        <li>Sin levantar el talón del suelo, lleva la rodilla hacia delante intentando tocar la pared con ella.</li>
+        <li>Si la tocas con facilidad, aleja un poco el pie y repite.</li>
+      </ul>
+      <span class="dosis">10 repeticiones lentas · compara con el otro pie</span>
+      <div class="prog"><strong>Cómo medir tu avance:</strong> mide los centímetros entre el dedo gordo y la pared cuando la rodilla llega a tocarla. Apúntalo en el diario: ese número va a ir creciendo y es muy motivante verlo.</div>
+    </div>
+
+    <div class="ej">
+      <div class="top"><span class="badge b-mov">Movilidad</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>4 · Estiramiento suave de gemelo y sóleo</h4>
+      <p><span class="lab">Objetivo:</span> devolver elasticidad a la pantorrilla, que se tensa al andar protegiendo el tobillo.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>De pie frente a la pared, una pierna atrás estirada (estira el gemelo) y luego con esa rodilla algo flexionada (estira el sóleo, más profundo).</li>
+        <li>Talón siempre pegado al suelo. Notar tirón, nunca dolor.</li>
+      </ul>
+      <span class="dosis">3 × 30 segundos cada variante · 1 vez al día</span>
+      <div class="cuidado"><strong>Cuidado:</strong> es ámbar porque al estirar no debes dejar que el pie se vaya hacia dentro. Mantén la punta mirando al frente.</div>
+    </div>
+
+    <div class="ej">
+      <div class="top"><span class="badge b-mov">Movilidad</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>5 · Rodar la planta con pelota</h4>
+      <p><span class="lab">Objetivo:</span> liberar la fascia de la planta y despertar la sensibilidad del pie.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>Sentado, pisa una pelota de tenis (o similar) y hazla rodar por toda la planta, del talón a los dedos.</li>
+        <li>Presión cómoda, parándote unos segundos en los puntos más tensos.</li>
+      </ul>
+      <span class="dosis">2 minutos por pie</span>
+    </div>
+  </div>
+</section>
+
+<!-- 08 BLOQUE B FUERZA -->
+<section id="fuerza" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Bloque B</span>Fuerza · con foco en tus peroneos</h2>
+    <p>Aquí está tu freno de emergencia. Vamos a empezar muy suave (isométricos) y a subir hacia el trabajo de frenada lenta, que es el que de verdad blinda el tendón. Necesitarás una <strong>banda elástica</strong> (theraband). Si no tienes, una goma de tela o incluso una toalla sirven al principio.</p>
+
+    <div class="ej fue">
+      <div class="top"><span class="badge b-fue">Fuerza</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>1 · Isométricos en 4 direcciones</h4>
+      <p><span class="lab">Objetivo:</span> reactivar la fuerza sin mover apenas la articulación. El punto de partida más seguro.</p>
+      <p><span class="lab">Ejecución:</span> empuja el pie contra una resistencia fija (tu mano, la pata de un sofá, la pared) sin que el pie se mueva, en cada dirección:</p>
+      <ul>
+        <li><strong>Hacia fuera</strong> (eversión) — el más importante para ti.</li>
+        <li><strong>Hacia dentro</strong> (inversión) — suave, sin dolor.</li>
+        <li><strong>Hacia arriba</strong> y <strong>hacia abajo</strong>.</li>
+      </ul>
+      <span class="dosis">5 × 6 segundos en cada dirección · al 50–70% de tu fuerza</span>
+    </div>
+
+    <div class="ej fue">
+      <div class="top"><span class="badge b-fue">Fuerza</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>2 · Eversión con banda elástica ⭐</h4>
+      <p><span class="lab">Objetivo:</span> el ejercicio estrella para tus peroneos. Fortalece justo el músculo que evita que el tobillo se te vaya hacia dentro.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>Sentado, pierna estirada. Ata la banda a algo fijo a tu lado interno y pásala por el antepié.</li>
+        <li>Con el talón quieto como pivote, lleva la punta del pie <strong>hacia fuera</strong> contra la banda.</li>
+        <li>Vuelve <strong>muy despacio</strong> (contando 3 segundos): esa vuelta lenta es la parte clave.</li>
+      </ul>
+      <span class="dosis">3 series × 12–15 repeticiones · 1 vez al día</span>
+      <div class="prog"><strong>Progresión:</strong> empieza con banda blanda y a medida que sea fácil, pasa a una más dura. La señal de progresar es que las 15 repeticiones te resulten cómodas y sin dolor.</div>
+    </div>
+
+    <div class="ej fue">
+      <div class="top"><span class="badge b-fue">Fuerza</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>3 · Eversión excéntrica del peroneo</h4>
+      <p><span class="lab">Objetivo:</span> el trabajo específico para tu tendón, que ha sufrido. El gesto de "frenar" lento es el que mejor lo regenera.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>Igual que el anterior, pero ahora el énfasis es solo en la vuelta: lleva el pie hacia fuera con ayuda y deja que la banda lo devuelva <strong>frenando muy lentamente</strong> (cuenta hasta 5).</li>
+      </ul>
+      <span class="dosis">3 × 10 repeticiones lentas · día sí, día no</span>
+      <div class="cuidado"><strong>Ámbar e importante:</strong> introdúcelo solo cuando el ejercicio 2 te resulte fácil y sin dolor, e idealmente tras la ecografía. Un poco de tensión en el tendón es normal; dolor agudo, no. Escucha la regla de las 24 horas.</div>
+    </div>
+
+    <div class="ej fue">
+      <div class="top"><span class="badge b-fue">Fuerza</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>4 · Elevación de talones (gemelos)</h4>
+      <p><span class="lab">Objetivo:</span> recuperar la potencia de empuje del pie, clave para caminar, correr y saltar.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li>De pie, con apoyo de una mano en la pared, sube sobre las puntas de los dos pies y baja despacio.</li>
+      </ul>
+      <span class="dosis">3 × 15 con los dos pies</span>
+      <div class="prog"><strong>Progresión:</strong> cuando lo domines, sube con los dos pies pero <strong>baja solo con el pie lesionado</strong>. Más adelante, sube y baja a una sola pierna.</div>
+    </div>
+
+    <div class="ej fue">
+      <div class="top"><span class="badge b-fue">Fuerza</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>5 · El "pie corto" y los dedos</h4>
+      <p><span class="lab">Objetivo:</span> despertar la musculatura pequeña del pie, que sostiene el arco y mejora la estabilidad fina.</p>
+      <p><span class="lab">Ejecución:</span></p>
+      <ul>
+        <li><strong>Pie corto:</strong> sentado con el pie apoyado, sin doblar los dedos, "acorta" el pie acercando la base de los dedos al talón, levantando el arco. Aguanta 5 s.</li>
+        <li><strong>Toalla:</strong> arruga una toalla en el suelo agarrándola con los dedos del pie.</li>
+        <li><strong>Canicas:</strong> recoge canicas del suelo con los dedos y déjalas en un vaso.</li>
+      </ul>
+      <span class="dosis">Pie corto: 10 × 5 s · Toalla/canicas: 1–2 min · a diario</span>
+    </div>
+  </div>
+</section>
+
+<!-- 09 BLOQUE C EQUILIBRIO -->
+<section id="equilibrio" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">Bloque C · el corazón</span>Equilibrio y propiocepción</h2>
+    <p>Esto es lo que de verdad te va a quitar la sensación de inseguridad. Es despertar el GPS del tobillo. Al principio te parecerá ridículamente fácil o ridículamente difícil; ambas cosas son normales. <strong>La constancia aquí vale más que en ningún otro bloque.</strong> Hazlo descalzo siempre que puedas, para que el pie sienta el suelo.</p>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>1 · Apoyo a dos pies con ojos cerrados</h4>
+      <p><span class="lab">Objetivo:</span> el primer escalón. Quitar la vista obliga al tobillo a trabajar.</p>
+      <ul><li>De pie, pies juntos, brazos relajados. Cierra los ojos y mantén el equilibrio notando cómo trabajan los pies.</li></ul>
+      <span class="dosis">3 × 30 segundos</span>
+    </div>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-v">🟢 Verde</span></div>
+      <h4>2 · A la pata coja (ojos abiertos)</h4>
+      <p><span class="lab">Objetivo:</span> la base del equilibrio sobre el tobillo lesionado.</p>
+      <ul>
+        <li>De pie sobre el pie lesionado, la otra pierna ligeramente flexionada sin tocar el suelo.</li>
+        <li>Empieza cerca de una pared o encimera por si necesitas apoyo.</li>
+      </ul>
+      <span class="dosis">Aguanta lo que puedas hasta 30 s · 4–5 repeticiones</span>
+      <div class="prog"><strong>Referencia:</strong> apunta en el diario los segundos que aguantas. Cuando llegues a 30 s estable, pasa al siguiente.</div>
+    </div>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>3 · A la pata coja con ojos cerrados ⭐</h4>
+      <p><span class="lab">Objetivo:</span> el ejercicio clave para reconstruir tu seguridad. Sin la vista, el tobillo aprende de nuevo a corregirse solo.</p>
+      <ul><li>Lo mismo que el anterior, pero con los ojos cerrados. Ten siempre una superficie cerca para tocar si pierdes el equilibrio.</li></ul>
+      <span class="dosis">Empieza con 5–10 s · sube hacia 30 s · 4 repeticiones</span>
+      <div class="cuidado"><strong>En tu caso:</strong> este es tu gran termómetro de "ganar seguridad". El día que aguantes 30 segundos estable con los ojos cerrados, tu tobillo habrá recuperado su confianza. Es objetivo de programa.</div>
+    </div>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>4 · Pata coja sobre superficie inestable</h4>
+      <p><span class="lab">Objetivo:</span> llevar el equilibrio a un terreno parecido al del deporte real (suelo que cede, giros, irregularidades).</p>
+      <ul>
+        <li>Ponte a la pata coja sobre un cojín firme, una almohada doblada o un bosu si tienes acceso.</li>
+        <li>Ojos abiertos primero; cuando lo domines, ojos cerrados.</li>
+      </ul>
+      <span class="dosis">3 × 20–30 s</span>
+    </div>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>5 · El reloj con la pierna libre</h4>
+      <p><span class="lab">Objetivo:</span> añadir movimiento y desafío sin perder el control: pura reeducación dinámica.</p>
+      <ul>
+        <li>A la pata coja sobre el pie lesionado, imagina un reloj en el suelo a tu alrededor.</li>
+        <li>Con la pierna libre, toca con el pie las "12", las "3", las "6" y las "9" sin perder el equilibrio ni apoyar peso.</li>
+      </ul>
+      <span class="dosis">3 vueltas al reloj por pierna</span>
+    </div>
+
+    <div class="ej equ">
+      <div class="top"><span class="badge b-equ">Equilibrio</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>6 · Pata coja con tarea (lanzar y recibir)</h4>
+      <p><span class="lab">Objetivo:</span> automatizar el equilibrio. Cuando tu cabeza está ocupada en otra cosa y el tobillo aguanta solo, has ganado.</p>
+      <ul>
+        <li>A la pata coja, bota una pelota contra la pared y recíbela, o pásala con alguien.</li>
+        <li>También vale mover la cabeza a los lados o seguir un objeto con la mirada.</li>
+      </ul>
+      <span class="dosis">3 × 30 s</span>
+    </div>
+  </div>
+</section>
+
+<!-- 10 BLOQUE D DINAMICO -->
+<section id="dinamico" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Bloque D · fase final</span>Reintegración dinámica y vuelta al deporte</h2>
+    <p>Este bloque es la recta final. <strong>No empieces aquí.</strong> Solo cuando hayas superado bien los bloques anteriores, no tengas dolor ni hinchazón, y —si hemos tenido la ecografía— el tendón esté tranquilo. Es el puente entre "ya no me duele" y "vuelvo a competir sin pensar en el tobillo".</p>
+
+    <div class="ej din">
+      <div class="top"><span class="badge b-din">Dinámico</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>1 · Saltitos en el sitio (pogos)</h4>
+      <p><span class="lab">Objetivo:</span> reintroducir el impacto de forma suave y simétrica.</p>
+      <ul>
+        <li>Saltos pequeños con los dos pies a la vez, en el sitio, cayendo blando (rodillas suaves, sin ruido).</li>
+      </ul>
+      <span class="dosis">3 × 20 saltos suaves</span>
+      <div class="cuidado"><strong>Regla de oro del aterrizaje:</strong> cae siempre con el pie mirando al frente y la rodilla alineada, nunca dejando que el tobillo se vaya hacia dentro. La forma de caer importa más que la altura.</div>
+    </div>
+
+    <div class="ej din">
+      <div class="top"><span class="badge b-din">Dinámico</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>2 · Salto y aterrizaje controlado (a una pierna)</h4>
+      <p><span class="lab">Objetivo:</span> el gesto que más temes, ensayado en seguro. Aterrizar a una pierna y quedarte clavado.</p>
+      <ul>
+        <li>Salta hacia delante con el pie lesionado y aterriza sobre él, frenando y quedándote totalmente quieto 3 segundos ("hop and hold").</li>
+        <li>Distancias cortas al principio.</li>
+      </ul>
+      <span class="dosis">3 × 6–8 saltos</span>
+    </div>
+
+    <div class="ej din">
+      <div class="top"><span class="badge b-din">Dinámico</span><span class="sem sem-a">🟡 Ámbar</span></div>
+      <h4>3 · Saltos laterales</h4>
+      <p><span class="lab">Objetivo:</span> entrenar la dirección exacta del riesgo (lateral), que es por donde se tuercen los tobillos.</p>
+      <ul>
+        <li>Salta de lado de un pie al otro, por encima de una línea o una cuerda en el suelo, aterrizando con control.</li>
+      </ul>
+      <span class="dosis">3 × 30 segundos</span>
+    </div>
+
+    <div class="ej din">
+      <div class="top"><span class="badge b-din">Dinámico</span><span class="sem sem-r">🔴 Hasta el alta</span></div>
+      <h4>4 · Carrera, cambios de dirección y gesto deportivo</h4>
+      <p><span class="lab">Objetivo:</span> la vuelta total a tu deporte.</p>
+      <ul>
+        <li>Trote suave en línea recta → carrera → zig-zag y cambios de dirección → gesto específico de tu deporte.</li>
+      </ul>
+      <div class="cuidado"><strong>Por qué está en rojo:</strong> no es que esté prohibido para siempre, sino que es la última etapa y conviene que la abordemos juntos. Antes de volver a competir quiero que cumplas los criterios de alta de la sección de Progreso. Mientras vuelves, usa el vendaje o una tobillera en los entrenamientos de riesgo las primeras semanas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CALENDARIO -->
+<section id="calendario" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">Tu hoja de ruta</span>Calendario en 3 fases</h2>
+    <p>Seis semanas orientativas. <strong>No son rígidas:</strong> avanzas de fase cuando tu tobillo cumple, no cuando lo dice el calendario. Dedica entre 15 y 25 minutos, casi todos los días. El equilibrio sobre todo agradece el "poco y a menudo".</p>
+
+    <div class="fase">
+      <h3>🟢 Fase 1 · Calmar y activar <small style="font-family:system-ui;font-size:13px;color:var(--gris)">(semanas 1–2)</small></h3>
+      <p>Foco: movilidad completa, isométricos, fuerza ligera con banda y equilibrio básico. <strong>Nada de saltos.</strong></p>
+      <table>
+        <tr><th>Día</th><th>Sesión</th><th>Duración</th></tr>
+        <tr class="mov"><td>Lun</td><td>Bloque A completo + Equilibrio 1 y 2</td><td>15 min</td></tr>
+        <tr class="fue"><td>Mar</td><td>Bloque A + Bloque B (1, 2, 4, 5)</td><td>20 min</td></tr>
+        <tr class="equ"><td>Mié</td><td>Bloque A + Equilibrio 1, 2, 3</td><td>15 min</td></tr>
+        <tr class="fue"><td>Jue</td><td>Bloque A + Bloque B (1, 2, 4, 5)</td><td>20 min</td></tr>
+        <tr class="equ"><td>Vie</td><td>Bloque A + Equilibrio + reloj (5)</td><td>15 min</td></tr>
+        <tr class="des"><td>Sáb</td><td>Movilidad suave + rodar planta</td><td>8 min</td></tr>
+        <tr class="des"><td>Dom</td><td>Descanso activo (paseo cómodo)</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="fase">
+      <h3>🟠 Fase 2 · Fortalecer y estabilizar <small style="font-family:system-ui;font-size:13px;color:var(--gris)">(semanas 3–4)</small></h3>
+      <p>Foco: fuerza progresiva (entra el excéntrico de peroneo si la ecografía lo permite), monopodal a una pierna, superficies inestables y ojos cerrados.</p>
+      <table>
+        <tr><th>Día</th><th>Sesión</th><th>Duración</th></tr>
+        <tr class="fue"><td>Lun</td><td>Bloque A + Bloque B completo (incl. excéntrico)</td><td>22 min</td></tr>
+        <tr class="equ"><td>Mar</td><td>Bloque A + Equilibrio 3, 4, 5</td><td>18 min</td></tr>
+        <tr class="fue"><td>Mié</td><td>Bloque A + Bloque B + talón a una pierna</td><td>22 min</td></tr>
+        <tr class="equ"><td>Jue</td><td>Equilibrio sobre cojín + reloj + tarea (6)</td><td>18 min</td></tr>
+        <tr class="equ"><td>Vie</td><td>Bloque B (peroneos) + Equilibrio ojos cerrados</td><td>20 min</td></tr>
+        <tr class="des"><td>Sáb</td><td>Sesión libre o Modo Express</td><td>12 min</td></tr>
+        <tr class="des"><td>Dom</td><td>Descanso</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="fase">
+      <h3>🟡 Fase 3 · Confiar y volver <small style="font-family:system-ui;font-size:13px;color:var(--gris)">(semanas 5–6)</small></h3>
+      <p>Foco: el bloque dinámico, saltos, cambios de dirección y reintegración progresiva al deporte. Mantenemos fuerza y equilibrio como base.</p>
+      <table>
+        <tr><th>Día</th><th>Sesión</th><th>Duración</th></tr>
+        <tr class="din"><td>Lun</td><td>Calentamiento + Dinámico 1 y 2 + fuerza peroneo</td><td>22 min</td></tr>
+        <tr class="equ"><td>Mar</td><td>Equilibrio avanzado (inestable + tarea + ojos cerrados)</td><td>18 min</td></tr>
+        <tr class="din"><td>Mié</td><td>Dinámico 2 y 3 (saltos laterales) + control aterrizaje</td><td>22 min</td></tr>
+        <tr class="fue"><td>Jue</td><td>Bloque B completo (mantenimiento de fuerza)</td><td>20 min</td></tr>
+        <tr class="din"><td>Vie</td><td>Trote progresivo + gesto deportivo suave</td><td>25 min</td></tr>
+        <tr class="des"><td>Sáb</td><td>Sesión libre / vuelta tanteada al deporte</td><td>—</td></tr>
+        <tr class="des"><td>Dom</td><td>Descanso</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="express">
+      <h3>⚡ Modo Express · cuando no puedas</h3>
+      <p>Días de exámenes, partido o sin tiempo. Estos <strong>10 minutos cuentan como sesión completa en tu racha</strong>:</p>
+      <p>1) Bombeo + abecedario (1 min) · 2) Eversión con banda, 2 series (3 min) · 3) Pata coja ojos cerrados, 3 rondas (3 min) · 4) Elevación de talones, 2 series (2 min). <strong>Hecho. Marca tu racha y sigue.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PROGRESO / GAMIFICACION -->
+<section id="progreso">
+  <div class="wrap">
+    <h2><span class="eyebrow">Tu recuperación</span>Tu camino en 6 etapas</h2>
+    <p class="intro">Tu recuperación es un camino de seis etapas, una por semana aproximadamente. Cuando consigues el objetivo de una etapa, la marcas: avanzas en el camino y se enciende su insignia. Todo se guarda solo en este dispositivo, para ti.</p>
+
+    <div class="camino-box">
+      <div class="bighead">Etapa <span id="etapa-num">1</span> de 6 — <span id="etapa-nombre">Calmar y activar</span></div>
+      <div class="barra-camino"><div class="barra-fill" id="barra-fill"></div></div>
+      <div class="camino" id="camino"></div>
+    </div>
+
+    <h3>Tus 6 etapas · marca cada una al conseguirla</h3>
+    <div id="etapas"></div>
+
+    <h3>Tu constancia</h3>
+    <p class="intro">Marca cada día lo que entrenes. Sin prisa y sin presión: aquí no hay rachas que se rompan.</p>
+    <div class="meta-box">
+      <strong>Cómo cuenta esto (léelo, es importante):</strong> cada día que entrenes —con marcar un solo bloque ya cuenta— suma un día a tus <strong>Días entrenados</strong>, y ese número <strong>solo sube, nunca baja</strong>. Tu meta es sencilla: entrenar unos <strong>4 días por semana</strong>. Los días de descanso forman parte de la recuperación, no son un fallo. Si un día no puedes, no pierdes nada: lo retomas al siguiente.
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="s-dias">0</div><div class="lbl">Días entrenados</div></div>
+      <div class="stat"><div class="num" id="s-ses">0</div><div class="lbl">Sesiones</div></div>
+      <div class="stat"><div class="num" id="s-ins">0</div><div class="lbl">Insignias</div></div>
+    </div>
+    <div class="reg-btns">
+      <button style="background:var(--dorado)" onclick="registrar('mov')">✓ Hice Movilidad</button>
+      <button style="background:var(--terracota)" onclick="registrar('fue')">✓ Hice Fuerza</button>
+      <button style="background:var(--salvia)" onclick="registrar('equ')">✓ Hice Equilibrio</button>
+      <button style="background:var(--piedra)" onclick="registrar('din')">✓ Hice Dinámico</button>
+    </div>
+    <div id="meta-msg" class="racha-msg"></div>
+
+    <h3>Tus insignias · cada una te dice cómo ganarla</h3>
+    <div class="insig" id="insignias"></div>
+
+    <div style="text-align:center;margin-top:22px">
+      <button class="mini-btn" style="background:#3a4250" onclick="pedirReset()">↺ Reiniciar mi progreso</button>
+    </div>
+  </div>
+</section>
+
+<!-- DIARIO · justo después del progreso -->
+<section id="diario" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">Tu evolución, semana a semana</span>Diario de recuperación</h2>
+    <p>Apuntar es la mitad del éxito. Rellena lo que puedas cada día: con ver cómo bajan tus números de dolor y suben los de equilibrio, te vendrá solo la motivación. Se guarda automáticamente en tu dispositivo. <span class="guardado" id="guardado">Guardado ✓</span></p>
+
+    <div class="sem-btns" id="sem-btns"></div>
+    <div style="overflow-x:auto">
+      <table class="diario">
+        <tr><th style="min-width:90px">Apartado</th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th><th>Dom</th></tr>
+        <tbody id="diario-body"></tbody>
+      </table>
+    </div>
+    <button class="mini-btn" onclick="imprimirDiario()">🖨️ Imprimir solo el diario</button>
+  </div>
+</section>
+
+<!-- 13 CONSEJOS / HABITOS -->
+<section id="consejos" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Lo que suma fuera de la sesión</span>Consejos para proteger tu tobillo</h2>
+    <div class="grid grid-2">
+      <div class="habito"><div class="ico">👟</div><h4>Calzado con sujeción</h4><p>Para deporte, zapatillas que abracen el tobillo y no estén gastadas por un lado. El calzado vencido empuja al pie hacia la torcedura.</p></div>
+      <div class="habito" style="border-top-color:var(--terracota)"><div class="ico">🔥</div><h4>Nunca en frío</h4><p>Antes de cualquier deporte, 5 minutos de movilidad de tobillo y un par de series de pata coja. El músculo en frío no protege.</p></div>
+      <div class="habito" style="border-top-color:var(--dorado)"><div class="ico">🧊</div><h4>Hielo si molesta</h4><p>Si tras entrenar el tobillo se queja, 10 minutos de frío con un paño de por medio (nunca hielo directo). Y eleva el pie un rato.</p></div>
+      <div class="habito" style="border-top-color:var(--piedra)"><div class="ico">🩹</div><h4>Protege en la vuelta</h4><p>Las primeras semanas de vuelta al deporte, usa el vendaje o una tobillera en los partidos y entrenos de riesgo. No es debilidad: es cabeza.</p></div>
+      <div class="habito"><div class="ico">😴</div><h4>Duerme bien</h4><p>El tejido se repara mientras duermes. A tu edad, 8–9 horas no son un lujo: son parte del tratamiento.</p></div>
+      <div class="habito" style="border-top-color:var(--salvia)"><div class="ico">💧</div><h4>Hidrátate</h4><p>Tendones y ligamentos bien hidratados se regeneran mejor. Agua a lo largo del día, no solo al entrenar.</p></div>
+      <div class="habito" style="border-top-color:var(--terracota)"><div class="ico">🐢</div><h4>Progresa despacio</h4><p>El error nº1 es volver al 100% de golpe porque "ya no duele". Sube carga poco a poco. La regla de las 24 horas manda.</p></div>
+      <div class="habito" style="border-top-color:var(--piedra)"><div class="ico">🚩</div><h4>Señales de alarma</h4><p>Si aparece hinchazón que no baja, dolor nocturno, o el tobillo "falla" al andar, para y avísame o acude a tu médico.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 SUPLEMENTACION -->
+<section id="suplementacion" class="sec-warm">
+  <div class="wrap">
+    <h2><span class="eyebrow">Lo que ayuda al tejido</span>Suplementación de apoyo</h2>
+    <p>Nada de esto es imprescindible ni hace magia: lo importante son los ejercicios, el descanso y la alimentación. Pero estos apoyos pueden acompañar la regeneración del tendón y el hueso. <strong>Al tener 16 años, coméntalo con tu madre y, si tomas algo, que lo sepa tu médico.</strong></p>
+
+    <div class="ficha">
+      <h4>Colágeno hidrolizado + Vitamina C</h4>
+      <p class="que"><strong>¿Por qué para ti?</strong> Tu tendón y tus ligamentos están hechos de colágeno. Tomarlo junto a vitamina C (que es la que ayuda a "montarlo") apoya la reparación del tejido conectivo.</p>
+      <p class="que"><strong>Cómo tomarlo:</strong> unos 10 g de colágeno con vitamina C, idealmente unos 30–60 min antes de los ejercicios de fuerza, cuando el tejido está más receptivo.</p>
+    </div>
+    <div class="ficha">
+      <h4>Vitamina D</h4>
+      <p class="que"><strong>¿Por qué para ti?</strong> Es clave para el hueso (y parece haber algo de edema en el maléolo) y para la función muscular. Muchos jóvenes andan bajos sin saberlo.</p>
+      <p class="que"><strong>Cómo tomarlo:</strong> lo ideal es medir tus niveles antes de suplementar. Sol con moderación y, si hace falta, dosis pautada.</p>
+    </div>
+    <div class="ficha">
+      <h4>Omega-3 (EPA/DHA)</h4>
+      <p class="que"><strong>¿Por qué para ti?</strong> Ayuda a modular la inflamación de forma natural y favorece un entorno de buena cicatrización.</p>
+      <p class="que"><strong>Cómo tomarlo:</strong> aceite de pescado de calidad con la comida, o más pescado azul (sardina, caballa, salmón) en el plato.</p>
+    </div>
+    <div class="ficha">
+      <h4>Magnesio</h4>
+      <p class="que"><strong>¿Por qué para ti?</strong> Apoya la función neuromuscular y la calidad del descanso, las dos cosas que tu tobillo necesita para reaprender el equilibrio.</p>
+      <p class="que"><strong>Cómo tomarlo:</strong> citrato o bisglicinato de magnesio por la noche.</p>
+    </div>
+
+    <div class="descarto">
+      <h3>🚫 Lo que YO DESCARTO para ti</h3>
+      <ul>
+        <li><strong>Antiinflamatorios "naturales" potentes (cúrcuma alta, etc.) junto con ibuprofeno.</strong> Si todavía tomas el antiinflamatorio que te pautaron en Urgencias, no lo combines con suplementos antiinflamatorios fuertes sin que tu médico lo sepa: pueden sumar efectos sobre el estómago.</li>
+        <li><strong>Árnica por vía oral.</strong> En crema sí (lo vemos abajo), pero por boca no, salvo formato homeopático muy diluido y bajo supervisión.</li>
+        <li><strong>Exceso de suplementos a tu edad.</strong> No necesitas un cajón lleno de botes. Con comer bien, dormir y, como mucho, colágeno+C y vitamina D si está baja, vas sobrado.</li>
+        <li><strong>Cualquier cosa que no le hayas comentado a tu madre.</strong> Sencillo y sano.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15 CREMAS -->
+<section id="cremas" class="sec-light">
+  <div class="wrap">
+    <h2><span class="eyebrow">Apoyo tópico</span>Cremas, en caso necesario</h2>
+    <p>Solo si lo notas hinchado o cargado. No sustituyen a nada del programa; son un alivio puntual.</p>
+
+    <div class="eco">
+      <p><strong>⚠️ Importante por tus alergias.</strong> En tu informe figuran sensibilizaciones a pólenes (olivo, alternaria, hierba timotea). Antes de usar cualquier crema de origen vegetal —en especial el <strong>árnica</strong>, que es una planta— haz una <strong>prueba en una zona pequeña de piel</strong> 24 h antes y, si aparece picor o rojez, no la uses. Ante la duda, lo comentamos.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="ficha" style="border-left-color:var(--salvia)"><h4>Árnica (gel/crema)</h4><p class="que">Clásica para golpes, hematomas e hinchazón. Aplicar 2–3 veces al día sobre piel intacta (nunca en heridas). Prueba de tolerancia previa por tus alergias.</p></div>
+      <div class="ficha" style="border-left-color:var(--dorado)"><h4>Harpagofito (garra del diablo)</h4><p class="que">Gel de efecto antiinflamatorio para la zona cargada. Masaje suave tras la sesión si hay molestia.</p></div>
+      <div class="ficha"><h4>Gel de efecto frío (mentol)</h4><p class="que">Sensación de alivio inmediato tras entrenar. Cómodo y bien tolerado. Evita justo antes de hacer ejercicio.</p></div>
+      <div class="ficha" style="border-left-color:var(--piedra)"><h4>Consuelda (crema)</h4><p class="que">Uso tradicional en esguinces y contusiones. Solo sobre piel sana, en periodos cortos, y con la misma prueba de tolerancia previa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESPEDIDA -->
+<section id="despedida" class="sec-night">
+  <div class="wrap">
+    <h2><span class="eyebrow" style="color:var(--terracota)">Para terminar</span>Gonzalo, lo vas a conseguir</h2>
+    <p>Un esguince asusta porque el cuerpo, que dábamos por seguro, de pronto falla. Pero tu tobillo no está roto: está aprendiendo de nuevo. Y tú tienes justo lo que hace falta para enseñarle: juventud, un tejido que cierra bien y la disciplina de un deportista.</p>
+    <p>No te obsesiones con el dolor ni con los días. Obsesiónate con los segundos que aguantas a la pata coja con los ojos cerrados, porque esos segundos son, literalmente, la confianza volviendo a tu pie. Un día, sin darte cuenta, saltarás, girarás y correrás sin pensar en el tobillo. Ese día sabrás que lo hemos conseguido.</p>
+    <p class="frase-oro">"La seguridad no se recupera esperando: se reentrena, paso a paso, hasta que el cuerpo vuelve a fiarse de sí mismo."</p>
+    <p>Cualquier duda, una molestia rara o simplemente para contarme cómo vas, aquí me tienes. Y en cuanto tengas la ecografía, me la enseñas y ajustamos lo que haga falta.</p>
+    <p class="firma-final">— Kiko<small>Tu bienestar, mi máxima prioridad · Kiko Martínez · Terapeuta Natural</small></p>
+  </div>
+</section>
+
+<!-- 18 CIERRE -->
+<section id="cierre" class="sec-light">
+  <div class="wrap">
+    <div class="aviso">
+      <p>Este Programa de Recuperación de Tobillo ha sido diseñado de forma personalizada para Gonzalo y su situación actual. <strong>No sustituye ningún tratamiento médico ni la valoración de su médico o especialista</strong>, y queda pendiente de los resultados de la ecografía recomendada. Kiko Martínez es terapeuta natural, no médico; este documento no constituye diagnóstico médico. Ante dolor agudo, hinchazón creciente, dolor nocturno, sensación importante de inestabilidad o cualquier síntoma nuevo, detener la práctica y consultar. Realizar siempre los ejercicios dentro del rango sin dolor.</p>
+      <p style="margin-top:10px;font-size:13px">Documento generado el 17/06/2026 · Programa de Recuperación TOB-DCH · v1.0</p>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF</button>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h4>¿Reiniciar tu progreso?</h4>
+    <p style="color:var(--gris);font-size:14px">Se borrarán tus días entrenados, tus sesiones, tus etapas y tus insignias. El diario NO se borra.</p>
+    <div class="mbtns">
+      <button class="si" onclick="doReset()">Sí, reiniciar</button>
+      <button class="no" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- NAVEGACIÓN ---------- */
+function irA(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+/* ---------- ESTADO ---------- */
+var KEY='km_gonzalo_v2', DIARIO_KEY='km_gonzalo_diario_v2';
+var ETAPAS=[
+  {nombre:'Calmar y activar',      cls:'',   obj:'Haz el bloque de Movilidad completo 5 días esta semana. Tu pie tiene que volver a moverse sin pensar.'},
+  {nombre:'Despertar el equilibrio',cls:'',  obj:'Aguanta 30 segundos a la pata coja con ojos ABIERTOS sobre el tobillo lesionado.'},
+  {nombre:'Fortalecer el peroneo', cls:'t2', obj:'Haz la eversión con banda los días pautados. Nota cómo trabaja tu peroneo, tu freno contra las torceduras.'},
+  {nombre:'Ganar seguridad',       cls:'t2', obj:'Aguanta 20 segundos a la pata coja con ojos CERRADOS. Aquí empieza tu seguridad de verdad.'},
+  {nombre:'Volver al impacto',     cls:'t3', obj:'Salta y aterriza a una pierna quedándote clavado 3 segundos, sin que el pie se vaya hacia dentro.'},
+  {nombre:'Vuelta al deporte',     cls:'t3', obj:'Vuelve a tu deporte un rato, con tobillera, y disfrútalo. Cuéntame qué tal te sentiste.'}
+];
+function defState(){return {sesiones:0,dias:[],etapas:[false,false,false,false,false,false],insignias:[]};}
+
+function cargar(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+var state=cargar(KEY,defState());
+if(!state||!state.etapas){state=defState();}
+if(!state.dias){state.dias=[];}
+
+/* ---------- INSIGNIAS (cada una muestra su condición) ---------- */
+var INSIGNIAS=[
+  {id:'prim',ico:'🌱',nom:'Primer paso',        cond:function(s){return s.sesiones>=1;},      meta:function(s){return 'Registra tu 1ª sesión · '+s.sesiones+'/1';}},
+  {id:'const',ico:'📅',nom:'Semana constante',   cond:function(s){return diasUlt7()>=4;},      meta:function(s){return 'Entrena 4 días en una semana · '+diasUlt7()+'/4';}},
+  {id:'d10', ico:'🗓️',nom:'10 días entrenados',  cond:function(s){return s.dias.length>=10;},  meta:function(s){return s.dias.length+'/10 días entrenados';}},
+  {id:'e2',  ico:'🦩',nom:'Equilibrio a una pata',cond:function(s){return s.etapas[1];},   meta:function(s){return 'Completa la etapa 2';}},
+  {id:'e3',  ico:'🛡️',nom:'Peroneo en marcha',   cond:function(s){return s.etapas[2];},    meta:function(s){return 'Completa la etapa 3';}},
+  {id:'e4',  ico:'😎',nom:'Sin miedo, ojos cerrados',cond:function(s){return s.etapas[3];},meta:function(s){return 'Completa la etapa 4';}},
+  {id:'e5',  ico:'🦅',nom:'Saltas y caes firme',  cond:function(s){return s.etapas[4];},   meta:function(s){return 'Completa la etapa 5';}},
+  {id:'fin', ico:'⚽',nom:'Vuelta al deporte',    cond:function(s){return s.etapas[5];},   meta:function(s){return 'Completa las 6 etapas';}}
+];
+
+/* ---------- ACCIONES ---------- */
+function registrar(tipo){
+  state.sesiones++;
+  var hoy=new Date().toDateString();
+  if(state.dias.indexOf(hoy)<0) state.dias.push(hoy);
+  guardar(KEY,state); render();
+}
+function diasUlt7(){
+  var ahora=new Date(), n=0;
+  state.dias.forEach(function(d){
+    var diff=Math.floor((ahora-new Date(d))/86400000);
+    if(diff>=0 && diff<7) n++;
+  });
+  return n;
+}
+function marcarEtapa(i,el){ state.etapas[i]=el.checked; guardar(KEY,state); render(); }
+
+/* ---------- RENDER ---------- */
+function render(){
+  var hoy=new Date().toDateString();
+  var hoyEntrenado=state.dias.indexOf(hoy)>=0;
+  var semana=diasUlt7();
+  document.getElementById('s-dias').textContent=state.dias.length;
+  document.getElementById('s-ses').textContent=state.sesiones;
+  var rm=document.getElementById('meta-msg');
+  if(rm){
+    if(semana>=4) rm.textContent='🎉 ¡Meta de la semana cumplida! '+semana+' días en los últimos 7. Lo que hagas de más es regalo.';
+    else if(semana>0) rm.textContent='💪 Llevas '+semana+' de 4 días esta semana'+(hoyEntrenado?'':' · hoy aún no has entrenado')+'. Cada día cuenta.';
+    else rm.textContent='👉 Aún no has entrenado esta semana. Hoy es un buen día para empezar.';
+  }
+  var hechas=state.etapas.filter(Boolean).length;
+  var actual=state.etapas.indexOf(false); if(actual<0) actual=5;
+  document.getElementById('etapa-num').textContent=Math.min(hechas+1,6);
+  document.getElementById('etapa-nombre').textContent=ETAPAS[actual].nombre;
+  document.getElementById('barra-fill').style.width=(hechas/6*100)+'%';
+  // camino
+  var cam='';
+  for(var i=0;i<6;i++){
+    var c=state.etapas[i]?'done':(i===actual?'actual':'');
+    cam+='<div class="paso '+c+'"><div class="circ">'+(state.etapas[i]?'✓':(i+1))+'</div><div class="pl">'+ETAPAS[i].nombre+'</div></div>';
+  }
+  document.getElementById('camino').innerHTML=cam;
+  // etapas
+  var et='';
+  ETAPAS.forEach(function(e,i){
+    et+='<div class="etapa-card '+e.cls+(state.etapas[i]?' done':'')+'">'
+      +'<input type="checkbox" class="chk" '+(state.etapas[i]?'checked':'')+' onchange="marcarEtapa('+i+',this)" aria-label="Marcar etapa '+(i+1)+' como conseguida">'
+      +'<div><div class="et-num">Etapa '+(i+1)+'</div><div class="et-nom">'+e.nombre+'</div><div class="et-obj">'+e.obj+'</div></div></div>';
+  });
+  document.getElementById('etapas').innerHTML=et;
+  // insignias (con deteccion de nuevas)
+  var nuevas=[], html='';
+  INSIGNIAS.forEach(function(m){
+    var on=m.cond(state);
+    if(on && state.insignias.indexOf(m.id)<0){ state.insignias.push(m.id); nuevas.push(m.nom); }
+    html+='<div class="insignia'+(on?' on':'')+'"><div class="ico">'+m.ico+'</div><div>'
+        +'<div class="nom">'+m.nom+'</div><div class="cond">'+m.meta(state)+'</div>'
+        +'<div class="estado">'+(on?'✓ Conseguida':'Bloqueada')+'</div></div></div>';
+  });
+  document.getElementById('insignias').innerHTML=html;
+  document.getElementById('s-ins').textContent=state.insignias.length;
+  guardar(KEY,state);
+  if(nuevas.length) toast('🏅 ¡Insignia conseguida: '+nuevas[nuevas.length-1]+'!');
+}
+
+/* ---------- TOAST ---------- */
+var tt;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2800);}
+
+/* ---------- DIARIO ---------- */
+var BLOQUES=[['m','M','var(--dorado)'],['f','F','var(--terracota)'],['e','E','var(--salvia)'],['d','D','var(--piedra)']];
+var FILAS=[
+  {k:'bloques',l:'Bloques hechos (M·F·E·D)',tipo:'check4'},
+  {k:'dol',l:'Dolor tobillo (0–10)',tipo:'num'},
+  {k:'hin',l:'¿Hinchazón?',tipo:'sino'},
+  {k:'tpata',l:'🧪 Pata coja ojos cerrados (seg)',tipo:'num'},
+  {k:'trod',l:'🧪 Rodilla–pared (cm)',tipo:'num'},
+  {k:'sue',l:'Sueño (horas)',tipo:'num'},
+  {k:'sens',l:'Cómo se siente el pie',tipo:'text'},
+  {k:'not',l:'Notas',tipo:'text'}
+];
+var DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+var semActual=1;
+var diario=cargar(DIARIO_KEY,{});
+function esc(v){return (v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function setDiario(k,v){diario[k]=v;guardar(DIARIO_KEY,diario);mostrarGuardado();}
+function buildSemBtns(){
+  var c=document.getElementById('sem-btns'),html='';
+  for(var s=1;s<=6;s++){html+='<button class="sem-btn'+(s===semActual?' activa':'')+'" onclick="verSemana('+s+')">Semana '+s+'</button>';}
+  c.innerHTML=html;
+}
+function verSemana(s){semActual=s;buildSemBtns();buildDiario();}
+function buildDiario(){
+  var body=document.getElementById('diario-body'),html='';
+  FILAS.forEach(function(f){
+    html+='<tr><th style="text-align:left">'+f.l+'</th>';
+    for(var d=0;d<7;d++){
+      var base='s'+semActual+'_'+f.k+'_'+d;
+      if(f.tipo==='check4'){
+        var cell='<td style="white-space:nowrap">';
+        BLOQUES.forEach(function(b){
+          var key=base+'_'+b[0]; var ck=diario[key]==='1'?'checked':'';
+          cell+='<label class="chkbloque" style="color:'+b[2]+'"><input type="checkbox" '+ck+' onchange="setDiario(\''+key+'\',this.checked?\'1\':\'\')">'+b[1]+'</label>';
+        });
+        html+=cell+'</td>';
+      } else if(f.tipo==='sino'){
+        var v=diario[base]||'';
+        html+='<td><select onchange="setDiario(\''+base+'\',this.value)"><option value=""'+(v===''?' selected':'')+'>—</option><option'+(v==='No'?' selected':'')+'>No</option><option'+(v==='Sí'?' selected':'')+'>Sí</option></select></td>';
+      } else if(f.tipo==='text'){
+        html+='<td><textarea rows="1" oninput="setDiario(\''+base+'\',this.value)">'+esc(diario[base])+'</textarea></td>';
+      } else {
+        html+='<td><input inputmode="numeric" value="'+esc(diario[base])+'" oninput="setDiario(\''+base+'\',this.value)"></td>';
+      }
+    }
+    html+='</tr>';
+  });
+  body.innerHTML=html;
+}
+var gt;
+function mostrarGuardado(){var g=document.getElementById('guardado');g.classList.add('show');clearTimeout(gt);gt=setTimeout(function(){g.classList.remove('show');},1200);}
+function imprimirDiario(){document.body.classList.add('solo-diario');window.print();setTimeout(function(){document.body.classList.remove('solo-diario');},500);}
+
+/* ---------- MODAL RESET ---------- */
+function pedirReset(){document.getElementById('modal').classList.add('show');}
+function cerrarModal(){document.getElementById('modal').classList.remove('show');}
+function doReset(){
+  state=defState();
+  guardar(KEY,state);
+  cerrarModal();render();
+}
+
+/* ---------- INIT ---------- */
+buildSemBtns();buildDiario();render();
+</script>
+</body>
+</html>
